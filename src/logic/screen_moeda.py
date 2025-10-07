@@ -2,7 +2,7 @@ from kivy.uix.screenmanager import Screen
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.label import MDLabel
 from kivymd.uix.button.button import MDRectangleFlatButton
-from src.utils.color_picker_utils import ColorPickerHandler
+from src.utils.color_picker_utils import ColorPickerHandler, hex_to_rgba
 import json
 import os
 
@@ -56,7 +56,8 @@ class MoedaScreen(Screen):
             text_field_grupo.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'grupo', value))
             table.add_widget(text_field_grupo)
             # Cor
-            color_button = MDRectangleFlatButton(text='Selecionar Cor', md_bg_color=moeda['cor'])
+            rgba = hex_to_rgba(moeda.get('cor', '#FFFFFF'))
+            color_button = MDRectangleFlatButton(text='Selecionar Cor', md_bg_color=rgba)
             color_button.bind(on_release=lambda instance, m=moeda: self.open_color_picker(m))
             table.add_widget(color_button)
             # Nome
@@ -73,17 +74,20 @@ class MoedaScreen(Screen):
             table.add_widget(text_field_abaixo)
 
     def open_color_picker(self, moeda):
+        # pass the current hex color string and callback handlers
         self.color_handler.open_picker(
-            moeda['cor'],
+            moeda.get('cor', '#FFFFFF'),
             lambda color: self.on_color_selected(color, moeda),
             lambda color: self.on_cancel(color, moeda)
         )
 
     def on_color_selected(self, color, moeda):
+        # color is hex string from handler
         self.update_moeda(moeda, 'cor', color)
         self.update_table()
 
     def on_cancel(self, color, moeda):
+        # revert to initial color
         self.update_moeda(moeda, 'cor', color)
         self.update_table()
 
