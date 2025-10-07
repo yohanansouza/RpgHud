@@ -1,0 +1,83 @@
+<MainScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        spacing: dp(20)
+        padding: dp(40)
+        Widget:
+            size_hint_y: 1
+        MDRectangleFlatButton:
+            text: "Setting"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'settings'
+        MDRectangleFlatButton:
+            text: "Inventario"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'inventario'
+        MDRectangleFlatButton:
+            text: "Ficha"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'ficha'
+        MDRectangleFlatButton:
+            text: "Diario"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'diario'
+        MDRectangleFlatButton:
+            text: "Fechar"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.stop()
+        Widget:
+            size_hint_y: 1
+
+<SettingsScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            text: 'Configurações'
+            halign: 'center'
+        MDRectangleFlatButton:
+            text: 'Voltar'
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'main'
+
+<InventarioScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            text: 'Inventário'
+            halign: 'center'
+        MDRectangleFlatButton:
+            text: 'Voltar'
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'main'
+
+<FichaScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            text: 'Ficha do Personagem'
+            halign: 'center'
+        MDRectangleFlatButton:
+            text: 'Voltar'
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'main'
+
+<DiarioScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDLabel:
+            text: 'Diário'
+            halign: 'center'
+        MDRectangleFlatButton:
+            text: 'Voltar'
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'main'
