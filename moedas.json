@@ -1,7 +1,21 @@
 [
     {
+        "grupo": "1",
+        "cor": "#e57373",
+        "nome": "",
+        "valor_acima": "",
+        "valor_abaixo": ""
+    },
+    {
+        "grupo": "2",
+        "cor": "#72ffff",
+        "nome": "",
+        "valor_acima": "",
+        "valor_abaixo": ""
+    },
+    {
         "grupo": "",
-        "cor": "#ffa44c",
+        "cor": "#FFFFFF",
         "nome": "",
         "valor_acima": "",
         "valor_abaixo": ""

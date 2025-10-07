@@ -1,7 +1,8 @@
 from kivy.uix.screenmanager import Screen
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.label import MDLabel
-from kivymd.uix.button.button import MDRectangleFlatButton
+from kivy.uix.button import Button
+from kivy.metrics import dp
 from src.utils.color_picker_utils import ColorPickerHandler, hex_to_rgba
 import json
 import os
@@ -48,16 +49,28 @@ class MoedaScreen(Screen):
         headers = ['Grupo', 'Cor', 'Nome', 'Valor Acima', 'Valor Abaixo']
         for header in headers:
             label = MDLabel(text=header, bold=True, halign='center')
+            # make Grupo header match the narrow column
+            if header == 'Grupo':
+                label.size_hint_x = None
+                label.width = dp(80)
             table.add_widget(label)
         # Add rows
         for moeda in self.moedas:
             # Grupo
             text_field_grupo = MDTextField(text=moeda['grupo'], multiline=False)
+            # make the Grupo column narrower
+            text_field_grupo.size_hint_x = None
+            text_field_grupo.width = dp(80)
             text_field_grupo.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'grupo', value))
             table.add_widget(text_field_grupo)
             # Cor
             rgba = hex_to_rgba(moeda.get('cor', '#FFFFFF'))
-            color_button = MDRectangleFlatButton(text='Selecionar Cor', md_bg_color=rgba)
+            # create a small square button with the background color and no text
+            color_button = Button(text='',
+                                   background_normal='',
+                                   background_color=rgba,
+                                   size_hint=(None, None),
+                                   size=(dp(36), dp(36)))
             color_button.bind(on_release=lambda instance, m=moeda: self.open_color_picker(m))
             table.add_widget(color_button)
             # Nome
