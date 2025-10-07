@@ -69,17 +69,61 @@
             height: dp(50)
             pos_hint: {"center_x": 0.5}
             on_release: app.root.current = 'main'
-        Widget:
-            size_hint_y: 1
 
 <MoedaScreen>:
     MDBoxLayout:
         orientation: 'vertical'
-        MDLabel:
-            text: 'Moeda'
-            halign: 'center'
+        spacing: dp(10)
+        padding: dp(20)
+        # Botões no topo
+        MDBoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(10)
+            MDRectangleFlatButton:
+                text: 'Adicionar'
+                size_hint_x: 0.5
+                on_release: root.add_moeda()
+            MDRectangleFlatButton:
+                text: 'Remover'
+                size_hint_x: 0.5
+                on_release: root.remove_moeda()
+        # Tabela
+        ScrollView:
+            GridLayout:
+                id: moeda_table
+                cols: 5
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(5)
+                padding: dp(5)
+                # Headers
+                MDLabel:
+                    text: 'Grupo'
+                    bold: True
+                    halign: 'center'
+                MDLabel:
+                    text: 'Cor'
+                    bold: True
+                    halign: 'center'
+                MDLabel:
+                    text: 'Nome'
+                    bold: True
+                    halign: 'center'
+                MDLabel:
+                    text: 'Valor Acima'
+                    bold: True
+                    halign: 'center'
+                MDLabel:
+                    text: 'Valor Abaixo'
+                    bold: True
+                    halign: 'center'
+        # Botão Voltar no bottom
         MDRectangleFlatButton:
             text: 'Voltar'
+            size_hint: (0.8, None)
+            height: dp(50)
             pos_hint: {"center_x": 0.5}
             on_release: app.root.current = 'settings'
 
