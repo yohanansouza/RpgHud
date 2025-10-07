@@ -2,7 +2,7 @@ from kivy.uix.screenmanager import Screen
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.label import MDLabel
 from kivymd.uix.button import MDRectangleFlatButton
-from kivymd.uix.pickers import MDColorPicker
+from src.utils.color_picker_utils import ColorPickerHandler
 import json
 import os
 
@@ -10,7 +10,7 @@ class MoedaScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.moedas = []
-        self.current_moeda = None
+        self.color_handler = ColorPickerHandler()
         self.load_moedas()
 
     def load_moedas(self):
@@ -73,15 +73,19 @@ class MoedaScreen(Screen):
             table.add_widget(text_field_abaixo)
 
     def open_color_picker(self, moeda):
-        self.current_moeda = moeda
-        color_picker = MDColorPicker(size_hint=(0.8, 0.8))
-        color_picker.open()
-        color_picker.bind(on_select_color=self.on_color_selected)
+        self.color_handler.open_picker(
+            moeda['cor'],
+            lambda color: self.on_color_selected(color, moeda),
+            lambda color: self.on_cancel(color, moeda)
+        )
 
-    def on_color_selected(self, instance, color):
-        hex_color = '#{:02x}{:02x}{:02x}'.format(int(color[0]*255), int(color[1]*255), int(color[2]*255))
-        self.update_moeda(self.current_moeda, 'cor', hex_color)
-        self.update_table()  # To update the button color
+    def on_color_selected(self, color, moeda):
+        self.update_moeda(moeda, 'cor', color)
+        self.update_table()
+
+    def on_cancel(self, color, moeda):
+        self.update_moeda(moeda, 'cor', color)
+        self.update_table()
 
     def update_moeda(self, moeda, key, value):
         moeda[key] = value

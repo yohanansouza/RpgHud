@@ -1,35 +1,7 @@
 [
     {
         "grupo": "",
-        "cor": "#7bffff",
-        "nome": "",
-        "valor_acima": "",
-        "valor_abaixo": ""
-    },
-    {
-        "grupo": "",
-        "cor": "#ff2e15",
-        "nome": "",
-        "valor_acima": "",
-        "valor_abaixo": ""
-    },
-    {
-        "grupo": "",
-        "cor": "#666666",
-        "nome": "",
-        "valor_acima": "",
-        "valor_abaixo": ""
-    },
-    {
-        "grupo": "",
-        "cor": "#FFFFFF",
-        "nome": "",
-        "valor_acima": "",
-        "valor_abaixo": ""
-    },
-    {
-        "grupo": "",
-        "cor": "#FFFFFF",
+        "cor": "#42f8ff",
         "nome": "",
         "valor_acima": "",
         "valor_abaixo": ""
