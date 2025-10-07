@@ -7,13 +7,19 @@ from kivy.utils import platform
 # Carrega o arquivo .kv da tela principal
 Builder.load_file('screen_main.kv')
 
-from screen_main import MainScreen, SettingsScreen, InventarioScreen, FichaScreen, DiarioScreen
+from screen_main import MainScreen
+from screen_settings import SettingsScreen
+from screen_moeda import MoedaScreen
+from screen_inventario import InventarioScreen
+from screen_ficha import FichaScreen
+from screen_diario import DiarioScreen
 
 class HudApp(MDApp):
     def build(self):
         sm = ScreenManager()
         sm.add_widget(MainScreen(name='main'))
         sm.add_widget(SettingsScreen(name='settings'))
+        sm.add_widget(MoedaScreen(name='moeda'))
         sm.add_widget(InventarioScreen(name='inventario'))
         sm.add_widget(FichaScreen(name='ficha'))
         sm.add_widget(DiarioScreen(name='diario'))

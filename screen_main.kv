@@ -41,13 +41,47 @@
 <SettingsScreen>:
     MDBoxLayout:
         orientation: 'vertical'
+        spacing: dp(20)
+        padding: dp(40)
+        Widget:
+            size_hint_y: 1
+        MDRectangleFlatButton:
+            text: "Moeda"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'moeda'
+        MDRectangleFlatButton:
+            text: "Inventario"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'inventario'
+        MDRectangleFlatButton:
+            text: "Ficha"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'ficha'
+        MDRectangleFlatButton:
+            text: "Voltar"
+            size_hint: (0.8, None)
+            height: dp(50)
+            pos_hint: {"center_x": 0.5}
+            on_release: app.root.current = 'main'
+        Widget:
+            size_hint_y: 1
+
+<MoedaScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
         MDLabel:
-            text: 'Configurações'
+            text: 'Moeda'
             halign: 'center'
         MDRectangleFlatButton:
             text: 'Voltar'
             pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'main'
+            on_release: app.root.current = 'settings'
 
 <InventarioScreen>:
     MDBoxLayout:
@@ -58,7 +92,7 @@
         MDRectangleFlatButton:
             text: 'Voltar'
             pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'main'
+            on_release: app.root.current = 'settings'
 
 <FichaScreen>:
     MDBoxLayout:
@@ -69,7 +103,7 @@
         MDRectangleFlatButton:
             text: 'Voltar'
             pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'main'
+            on_release: app.root.current = 'settings'
 
 <DiarioScreen>:
     MDBoxLayout:
