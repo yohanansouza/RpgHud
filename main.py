@@ -5,14 +5,14 @@ from kivy.core.window import Window
 from kivy.utils import platform
 
 # Carrega o arquivo .kv da tela principal
-Builder.load_file('screen_main.kv')
+Builder.load_file('src/layout/screen_main.kv')
 
-from screen_main import MainScreen
-from screen_settings import SettingsScreen
-from screen_moeda import MoedaScreen
-from screen_inventario import InventarioScreen
-from screen_ficha import FichaScreen
-from screen_diario import DiarioScreen
+from src.logic.screen_main import MainScreen
+from src.logic.screen_settings import SettingsScreen
+from src.logic.screen_moeda import MoedaScreen
+from src.logic.screen_inventario import InventarioScreen
+from src.logic.screen_ficha import FichaScreen
+from src.logic.screen_diario import DiarioScreen
 
 class HudApp(MDApp):
     def build(self):
