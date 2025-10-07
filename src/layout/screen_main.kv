@@ -45,24 +45,31 @@
         padding: dp(40)
         Widget:
             size_hint_y: 1
-        MDRectangleFlatButton:
-            text: "Moeda"
-            size_hint: (0.8, None)
-            height: dp(50)
-            pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'moeda'
-        MDRectangleFlatButton:
-            text: "Inventario"
-            size_hint: (0.8, None)
-            height: dp(50)
-            pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'inventario'
-        MDRectangleFlatButton:
-            text: "Ficha"
-            size_hint: (0.8, None)
-            height: dp(50)
-            pos_hint: {"center_x": 0.5}
-            on_release: app.root.current = 'ficha'
+        MDBoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: dp(200)  # Altura para os três botões
+            spacing: dp(20)
+            MDRectangleFlatButton:
+                text: "Moeda"
+                size_hint: (0.8, None)
+                height: dp(50)
+                pos_hint: {"center_x": 0.5}
+                on_release: app.root.current = 'moeda'
+            MDRectangleFlatButton:
+                text: "Inventario"
+                size_hint: (0.8, None)
+                height: dp(50)
+                pos_hint: {"center_x": 0.5}
+                on_release: app.root.current = 'inventario'
+            MDRectangleFlatButton:
+                text: "Ficha"
+                size_hint: (0.8, None)
+                height: dp(50)
+                pos_hint: {"center_x": 0.5}
+                on_release: app.root.current = 'ficha'
+        Widget:
+            size_hint_y: 1
         MDRectangleFlatButton:
             text: "Voltar"
             size_hint: (0.8, None)

@@ -1,6 +1,8 @@
 from kivy.uix.screenmanager import Screen
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.label import MDLabel
+from kivymd.uix.button import MDRectangleFlatButton
+from kivymd.uix.pickers import MDColorPicker
 import json
 import os
 
@@ -8,6 +10,7 @@ class MoedaScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.moedas = []
+        self.current_moeda = None
         self.load_moedas()
 
     def load_moedas(self):
@@ -48,10 +51,37 @@ class MoedaScreen(Screen):
             table.add_widget(label)
         # Add rows
         for moeda in self.moedas:
-            for key in ['grupo', 'cor', 'nome', 'valor_acima', 'valor_abaixo']:
-                text_field = MDTextField(text=moeda[key], multiline=False)
-                text_field.bind(text=lambda instance, value, k=key, m=moeda: self.update_moeda(m, k, value))
-                table.add_widget(text_field)
+            # Grupo
+            text_field_grupo = MDTextField(text=moeda['grupo'], multiline=False)
+            text_field_grupo.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'grupo', value))
+            table.add_widget(text_field_grupo)
+            # Cor
+            color_button = MDRectangleFlatButton(text='Selecionar Cor', md_bg_color=moeda['cor'])
+            color_button.bind(on_release=lambda instance, m=moeda: self.open_color_picker(m))
+            table.add_widget(color_button)
+            # Nome
+            text_field_nome = MDTextField(text=moeda['nome'], multiline=False)
+            text_field_nome.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'nome', value))
+            table.add_widget(text_field_nome)
+            # Valor Acima
+            text_field_acima = MDTextField(text=moeda['valor_acima'], multiline=False)
+            text_field_acima.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'valor_acima', value))
+            table.add_widget(text_field_acima)
+            # Valor Abaixo
+            text_field_abaixo = MDTextField(text=moeda['valor_abaixo'], multiline=False)
+            text_field_abaixo.bind(text=lambda instance, value, m=moeda: self.update_moeda(m, 'valor_abaixo', value))
+            table.add_widget(text_field_abaixo)
+
+    def open_color_picker(self, moeda):
+        self.current_moeda = moeda
+        color_picker = MDColorPicker(size_hint=(0.8, 0.8))
+        color_picker.open()
+        color_picker.bind(on_select_color=self.on_color_selected)
+
+    def on_color_selected(self, instance, color):
+        hex_color = '#{:02x}{:02x}{:02x}'.format(int(color[0]*255), int(color[1]*255), int(color[2]*255))
+        self.update_moeda(self.current_moeda, 'cor', hex_color)
+        self.update_table()  # To update the button color
 
     def update_moeda(self, moeda, key, value):
         moeda[key] = value
