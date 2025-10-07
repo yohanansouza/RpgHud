@@ -16,7 +16,11 @@ class ColorPickerHandler:
         color_picker = MDColorPicker(size_hint=(0.8, 0.8))
         self.color_picker = color_picker
         color_picker.open()
-        color_picker.ok_button.bind(on_release=self.on_ok)
+        # Find the OK button
+        for widget in color_picker.walk():
+            if hasattr(widget, 'text') and widget.text == 'Select':
+                widget.bind(on_release=self.on_ok)
+                break
         color_picker.bind(on_dismiss=self.on_dismiss)
 
     def on_ok(self, instance):

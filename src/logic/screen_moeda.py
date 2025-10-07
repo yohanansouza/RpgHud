@@ -1,7 +1,7 @@
 from kivy.uix.screenmanager import Screen
 from kivymd.uix.textfield import MDTextField
 from kivymd.uix.label import MDLabel
-from kivymd.uix.button import MDRectangleFlatButton
+from kivymd.uix.button.button import MDRectangleFlatButton
 from src.utils.color_picker_utils import ColorPickerHandler
 import json
 import os
