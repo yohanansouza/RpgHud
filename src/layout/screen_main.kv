@@ -100,32 +100,12 @@
         ScrollView:
             GridLayout:
                 id: moeda_table
-                cols: 5
+                cols: 1
                 size_hint_y: None
                 height: self.minimum_height
                 spacing: dp(5)
                 padding: dp(5)
-                # Headers
-                MDLabel:
-                    text: 'Grupo'
-                    bold: True
-                    halign: 'center'
-                MDLabel:
-                    text: 'Cor'
-                    bold: True
-                    halign: 'center'
-                MDLabel:
-                    text: 'Nome'
-                    bold: True
-                    halign: 'center'
-                MDLabel:
-                    text: 'Valor Acima'
-                    bold: True
-                    halign: 'center'
-                MDLabel:
-                    text: 'Valor Abaixo'
-                    bold: True
-                    halign: 'center'
+                # Rows will be built dynamically from Python (each row is a horizontal BoxLayout)
         # Botão Voltar no bottom
         MDRectangleFlatButton:
             text: 'Voltar'

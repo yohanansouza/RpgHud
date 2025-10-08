@@ -2,21 +2,28 @@
     {
         "grupo": "1",
         "cor": "#e57373",
-        "nome": "",
+        "nome": "PC",
         "valor_acima": "",
         "valor_abaixo": ""
     },
     {
-        "grupo": "2",
+        "grupo": "1",
         "cor": "#72ffff",
-        "nome": "",
+        "nome": "PP",
         "valor_acima": "",
         "valor_abaixo": ""
     },
     {
-        "grupo": "",
+        "grupo": "1",
         "cor": "#FFFFFF",
-        "nome": "",
+        "nome": "PO",
+        "valor_acima": "",
+        "valor_abaixo": ""
+    },
+    {
+        "grupo": "1",
+        "cor": "#FFFFFF",
+        "nome": "P",
         "valor_acima": "",
         "valor_abaixo": ""
     }
